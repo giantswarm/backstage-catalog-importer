@@ -44,7 +44,7 @@ replace golang.org/x/net v0.52.0 => golang.org/x/net v0.56.0
 
 replace golang.org/x/sys v0.42.0 => golang.org/x/sys v0.46.0
 
-replace github.com/containerd/containerd => github.com/containerd/containerd v1.7.36
+replace github.com/containerd/containerd/v2 => github.com/containerd/containerd/v2 v2.4.3
 
 replace golang.org/x/text v0.38.0 => golang.org/x/text v0.40.0
 
