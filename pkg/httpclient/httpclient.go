@@ -14,7 +14,7 @@ import (
 	"strings"
 	"time"
 
-	"github.com/google/go-github/v93/github"
+	"github.com/google/go-github/v94/github"
 )
 
 const (
@@ -268,11 +268,7 @@ func NewGitHubClient(token string) (*github.Client, error) {
 		maxDelay:   DefaultMaxDelay,
 	}
 
-	httpClient := &http.Client{
-		Transport: transport,
-	}
-
-	opts := []github.ClientOptionsFunc{github.WithHTTPClient(httpClient)}
+	opts := []github.ClientOptionsFunc{github.WithTransport(transport)}
 	if token != "" {
 		opts = append(opts, github.WithAuthToken(token))
 	}

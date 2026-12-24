@@ -13,7 +13,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/google/go-github/v93/github"
+	"github.com/google/go-github/v94/github"
 )
 
 // fakeContentsServer answers the GitHub contents API. Every repo has a
@@ -109,7 +109,7 @@ func newFakeService(t *testing.T, fake *fakeContentsServer, opts ...github.Clien
 	// rate-limited response it refuses later requests without sending them,
 	// which is what PrefetchContentDetails has to cope with.
 	client, err := github.NewClient(append([]github.ClientOptionsFunc{
-		github.WithHTTPClient(srv.Client()),
+		github.WithTransport(srv.Client().Transport),
 		github.WithURLs(&baseURL, &baseURL),
 	}, opts...)...)
 	if err != nil {
@@ -186,7 +186,7 @@ func (failingTransport) RoundTrip(*http.Request) (*http.Response, error) {
 // take the whole run down.
 func TestContentDetails_TransportErrorIsAnError(t *testing.T) {
 	client, err := github.NewClient(
-		github.WithHTTPClient(&http.Client{Transport: failingTransport{}}),
+		github.WithTransport(failingTransport{}),
 		github.WithDisableRateLimitCheck(),
 	)
 	if err != nil {
